@@ -153,7 +153,8 @@ $('data').value=iso(hoje);setTipo('Gasto');render();aba('inicio');
    if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
    db=firebase.firestore();
   }
- }catch(e){db=null}
+ }catch(e){db=null;$('status').textContent='Erro Firebase: '+(e&&e.message?e.message:e);}
+
  if(db){
   db.collection('lancamentos').onSnapshot(s=>{
    itens=s.docs.map(d=>({...d.data(),id:d.id}));
